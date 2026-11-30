@@ -19,11 +19,11 @@ export function FooterCtaBar() {
 
         <div className="flex flex-col sm:flex-row items-center gap-2.5 w-full sm:w-auto justify-center">
           <a
-            href="tel:0704479791"
+            href="tel:0908998098"
             className="w-full sm:w-auto flex items-center justify-center gap-2 px-6 py-2.5 rounded-full bg-white hover:bg-slate-100 text-sky-950 font-extrabold text-xs transition-all shadow-sm active:scale-95 cursor-pointer"
           >
             <Phone className="w-3.5 h-3.5 text-sky-950" />
-            <span>0704 479 791</span>
+            <span>0908 998 098</span>
           </a>
 
           <div className="grid grid-cols-2 gap-2.5 w-full sm:w-auto">

@@ -8,8 +8,8 @@ import { INITIAL_STORE_SETTINGS } from '@/shared/constants/initialData';
 
 export function FooterColumns() {
   const hotlines = INITIAL_STORE_SETTINGS.hotlines || [
-    { number: '0704479791', display: '0704 479 791', label: 'Ms Mai' },
     { number: '0908998098', display: '0908 998 098', label: 'Mrs Quoc' },
+    { number: '0704479791', display: '0704 479 791', label: 'Ms Mai' },
     { number: '0798584841', display: '0798 584 841', label: 'Ms Linh' },
   ];
 
@@ -31,7 +31,7 @@ export function FooterColumns() {
                 MAI KIM TUYẾN
               </span>
               <span className="text-[11px] text-sky-300 block mt-0.5 font-medium">
-                Vật tư sỉ &amp; lẻ uy tín từ 2015
+                Vật tư sỉ &amp; lẻ uy tín từ 1980
               </span>
             </div>
           </div>
