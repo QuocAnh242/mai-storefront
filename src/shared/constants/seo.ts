@@ -25,7 +25,7 @@ export const STORE_STRUCTURED_DATA = {
       url: siteUrl,
       logo: `${siteUrl}/logo2.jpeg`,
       image: `${siteUrl}/logo2.jpeg`,
-      telephone: ['+84704479791', '+84908998098', '+84798584841'],
+      telephone: ['+84908998098', '+84704479791', '+84798584841'],
       email: 'chuyencungcapkimtuyensivale@gmail.com',
       priceRange: '₫₫',
       currenciesAccepted: 'VND',
