@@ -8,64 +8,36 @@ description: >-
 
 # Harness Engineering & Full-Stack Verification Workflow
 
-This skill enforces deterministic quality gates across backend contracts, architecture rules, dead code, TypeScript, and real browser UI/UX.
+For any UI change, run the full 7-step playbook in **`.agents/workflows/ui-feature.md`**.
 
-## The 5-Stage Harness Loop
+## The Verification Loop
 
+```text
+[1. Spec & UX Brief] ─▶ [2. Test Spec] ─▶ [3. Implement] ─▶ [4. Automated Harness] ─▶ [5. Visual Self-Review]
 ```
-[1. Spec & Contract] ──▶ [2. Test Spec] ──▶ [3. Assemble & Implement] ──▶ [4. Automated Harness] ──▶ [5. Visual & Security Audit]
-```
 
----
+### Stage 1: Spec & Context
+- **UI tasks**: Load `docs/context/PRODUCT.md`, `docs/design/DESIGN.md`, `docs/design/GOLDEN_REFERENCES.md`, and `docs/design/references/*.png`. Write a short UX Brief covering goal, persona, CTA, 5 UI states (`default`, `loading`, `empty`, `error`, `mobile 375px`), and `@/components/ui/*` primitives.
+- **API / Backend tasks**: Specify Zod schema (`src/lib/validation/schemas.ts`), `enforceRateLimit()`, `withAdminRoute()`, and `import 'server-only'` query boundaries (`src/lib/queries/*`).
 
-### Stage 1: Spec & Contract
-1. Identify whether the change belongs on Server (RSC / `src/lib/queries/` with `import 'server-only'`) or interactive Client leaf.
-2. For UI tasks, specify upfront:
-   - Which `@/components/ui/*` primitives and `.glass-*` tokens from `globals.css` will be reused.
-   - How all 5 UI states behave: `default`, `loading`, `empty`, `error`, and `mobile 375px`.
-3. For API routes: determine Zod schema (`src/lib/validation/schemas.ts`), `enforceRateLimit`, and `withAdminRoute`.
-
----
-
-### Stage 2: Test Spec (TDD First)
-Create or update tests in `tests/` before finalizing implementation:
-- Unit & UI logic: `tests/unit/<module>.test.ts(x)` (Node or jsdom via `@testing-library/react`).
-- API / Webhook integration: `tests/integration/<flow>.test.ts`.
-- Visual / Route E2E smoke tests: `tests/e2e/<flow>.spec.ts` (Playwright).
-
----
+### Stage 2: Tests First
+- Unit & UI logic: `tests/unit/<module>.test.ts(x)` (Vitest + Testing Library)
+- API / Webhook integration: `tests/integration/<flow>.test.ts`
+- Browser smoke tests: `tests/e2e/<flow>.spec.ts` (Playwright)
 
 ### Stage 3: Clean Assembly
-- Reuse `@/components/ui/*`, `@/lib/cn`, `@/lib/format`, and `react-hook-form` + Zod resolvers.
-- Respect file budgets: Components/hooks `< 250` lines; `src/app/**/page.tsx` `< 80` lines.
-- Never use `window.confirm()` / `window.alert()`; use `<ConfirmDialog />` and `sonner` `toast`.
+- Respect strict budgets: components/hooks **< 250 lines**, `src/app/**/page.tsx` **< 80 lines**.
+- Reuse `@/components/ui/*`, `@/lib/cn`, `@/lib/format`, and `sonner` `toast`.
 
----
-
-### Stage 4: Automated Verification Harness
-Run quick checks during iteration and the full harness before concluding:
-
+### Stage 4: Automated Gates
 ```bash
-# Quick check during coding:
-npm run harness:quick
-
-# Full production harness:
-npm run harness
+npm run harness:quick   # check:arch + check:design + vitest + tsc
+npm run harness         # adds knip (dead code) + eslint + next build
 ```
 
-`npm run harness` verifies:
-1. `npm run check:arch` — File line-count budgets (`< 250` / `< 80`), bans `alert()`/`confirm()`, checks internal links.
-2. `npx knip` — Detects unused files, exports, and dependencies.
-3. `npm run lint` — ESLint & Next.js rules.
-4. `vitest run` — All unit, UI component, and integration tests pass.
-5. `npx tsc --noEmit` — Zero TypeScript errors.
-6. `next build` — Clean production compilation.
-
----
-
-### Stage 5: Browser Visual & Security Audit
-For any UI change, run `npm run test:e2e` (or verify via `/browser` at **`375×812`** mobile and **`1280×800`** desktop):
-- Zero console errors or uncaught page errors.
-- Zero horizontal overflow (`scrollWidth <= innerWidth`).
-- Legible text contrast on glass surfaces, non-overlapping sticky bars, zero 404 internal links.
-- Security: No committed `.env.local`, no raw secrets, no open write RLS policies.
+### Stage 5: Visual Self-Review & Graph Sync
+```bash
+npm run ui:snap -- / /products   # capture 375x812 & 1280x800 into .ui-snaps/
+graphify update .                # refresh local AST knowledge graph
+```
+Inspect the generated PNGs against `docs/design/references/*.png` and `docs/design/UI_REVIEW_CHECKLIST.md` before reporting completion.

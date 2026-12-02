@@ -54,3 +54,9 @@ playwright-report/
 
 # turbo
 .turbo/
+
+# graphify knowledge graph artifacts
+graphify-out/
+
+# visual snapshot artifacts
+.ui-snaps/
