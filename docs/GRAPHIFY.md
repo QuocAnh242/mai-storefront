@@ -107,8 +107,31 @@ To let Antigravity call Graphify tools directly over MCP, add this configuration
 ## 4. Project-Specific Notes
 
 - `graphify-out/` is listed in `.gitignore` to keep git status clean.
+- The harness wraps Graphify via `scripts/graph.mjs`:
+  ```bash
+  npm run graph:update   # graphify update . (skips with a warning if graphify is not installed)
+  npm run check:graph    # update + fail on circular imports (part of npm run harness)
+  ```
 - For architecture boundary and dead-code verification, continue running:
   ```bash
   npm run harness:quick
   ```
 - `.sql` files under `supabase/migrations/` are not AST-parsed unless `graphifyy[sql]` (`tree_sitter_sql`) is installed; read migration files directly when modifying database schemas or RLS policies.
+
+---
+
+## 5. Context Recipes for Docs and Code
+
+The docs hub uses unique, prefixed headings so one section can be fetched without opening the file:
+
+| Need | Command |
+| :--- | :--- |
+| Where should this code go? | `graphify section "Architecture: Placement Table"` |
+| Allowed imports between layers | `graphify section "Architecture: Dependency Direction"` |
+| Request flow for storefront / admin / webhooks | `graphify section "Architecture: Data Flows"` |
+| Why checkout is disabled | `graphify section "ADR-001: Zalo-First Commerce, Online Checkout Fenced"` |
+| Known debt before refactoring | `graphify section "Progress: Known Issues and Debt"` |
+| Impact of changing a helper | `graphify affected "isContactProduct"` |
+| Hubs worth extra care | `graphify god-nodes` |
+
+If a newly written doc section is not found, run `npm run graph:update` first. Doc headings must stay unique across `docs/` (`npm run check:docs` enforces it).

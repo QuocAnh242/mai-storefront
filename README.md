@@ -30,12 +30,18 @@ mai-shop-prj/
 ├── docs/
 │   ├── context/              # PRODUCT.md (personas, Zalo-first journey, constraints)
 │   ├── design/               # DESIGN.md, GOLDEN_REFERENCES.md, UI_REVIEW_CHECKLIST.md, references/
-│   ├── graphify.md           # Graphify knowledge graph setup & usage guide
-│   └── mcp-setup.md          # Portable MCP configuration (Graphify, Context7, Supabase, Serena)
+│   ├── START_HERE.md         # Vietnamese onboarding + Graphify context recipes
+│   ├── ARCHITECTURE.md       # Layers, import boundaries, placement table, data flows
+│   ├── DECISIONS.md          # Architecture decision log (ADR-001 ...)
+│   ├── PROGRESS.md           # Route/feature status, known debt
+│   ├── GRAPHIFY.md           # Graphify knowledge graph setup & usage guide
+│   └── MCP_SETUP.md          # Portable MCP configuration (Graphify, Context7, Supabase, Serena)
 ├── public/                   # Static assets, hero/logo images & README previews
 ├── scripts/
 │   ├── check-architecture.mjs
 │   ├── check-design.mjs
+│   ├── check-docs.mjs        # Docs drift check (links, anchors, referenced paths)
+│   ├── graph.mjs             # Graphify update + import-cycle check
 │   ├── design-baseline.json
 │   └── ui-snap.mjs           # Playwright 1280x800 & 375x812 visual snapshot runner
 ├── src/
@@ -134,7 +140,7 @@ npm run db:diff
 npm run db:migrate
 ```
 
-For AI engineering workflows and design standards, see [AGENTS.md](./AGENTS.md), [docs/design/DESIGN.md](./docs/design/DESIGN.md), [docs/graphify.md](./docs/graphify.md), and [docs/mcp-setup.md](./docs/mcp-setup.md).
+For AI engineering workflows and design standards, see [docs/START_HERE.md](./docs/START_HERE.md), [AGENTS.md](./AGENTS.md), [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md), [docs/DECISIONS.md](./docs/DECISIONS.md), [docs/design/DESIGN.md](./docs/design/DESIGN.md), [docs/GRAPHIFY.md](./docs/GRAPHIFY.md), and [docs/MCP_SETUP.md](./docs/MCP_SETUP.md).
 
 ---
 

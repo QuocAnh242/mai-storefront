@@ -8,7 +8,8 @@ This directory manages all versioned database migrations for the project.
 supabase/
 ├── migrations/
 │   ├── 0001_baseline_schema.sql           # Baseline schema: tables, indexes, initial RLS, functions
-│   └── 0002_fix_orders_rls_and_is_admin.sql # Security hardening: drops public write orders, locks admin fallback
+│   ├── 0002_fix_orders_rls_and_is_admin.sql # Security hardening: drops public write orders, locks admin fallback
+│   └── 0003_reorder_products_and_indexes.sql # Product ordering + indexes
 ├── legacy/                                # Archived manual SQL scripts (for historical reference only; DO NOT run)
 └── README.md
 ```
