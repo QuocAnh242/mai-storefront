@@ -9,6 +9,8 @@ export default defineConfig({
     },
   },
   test: {
+    // Vercel runs the test gate with NODE_ENV=production. React tests need act().
+    env: { NODE_ENV: 'test' },
     globals: true,
     environment: 'node',
     include: ['tests/**/*.{test,spec}.{ts,tsx}'],
