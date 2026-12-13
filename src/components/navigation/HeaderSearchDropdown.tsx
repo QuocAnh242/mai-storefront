@@ -2,7 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
+import { ManagedImage } from '@/components/ManagedImage';
 import { ChevronRight } from 'lucide-react';
 import { Category } from '@/shared/types';
 import { QUICK_PRICE_FILTERS, getMatchHighlightParts } from '@/lib/searchUtils';
@@ -163,7 +163,7 @@ export function HeaderSearchDropdown({
                     isHighlighted ? 'bg-sky-50' : 'hover:bg-sky-50/70'
                   }`}
                 >
-                  <Image
+                  <ManagedImage
                     src={getSafeImageUrl(p.images?.[0])}
                     alt={p.title}
                     width={44}

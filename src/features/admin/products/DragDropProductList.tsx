@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import Image from 'next/image';
+import { ManagedImage } from '@/components/ManagedImage';
 import { DragDropContext, Droppable, Draggable, DropResult } from '@hello-pangea/dnd';
 import { Product } from '@/shared/types';
 import { GripVertical, Star, Trash2, Edit } from 'lucide-react';
@@ -88,7 +88,7 @@ export function DragDropProductList({
                         </span>
 
                         <div className="relative w-12 h-12 shrink-0 rounded-lg overflow-hidden border border-slate-200 bg-slate-100">
-                          <Image
+                          <ManagedImage
                             src={getSafeImageUrl(product.images?.[0])}
                             alt={product.title}
                             fill

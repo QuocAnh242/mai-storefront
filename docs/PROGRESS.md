@@ -45,6 +45,7 @@ Single status page for routes, features, and known debt. Keep it short: one row 
 | Rate limiting (Upstash + fallback) | `src/lib/rateLimit.ts` | Live |
 | Review moderation (Gemini + rules) | `src/lib/aiModeration.ts` | Live |
 | Image upload (Cloudinary, 5 MB magic-byte check) | `src/app/api/upload/route.ts` | Live |
+| Product card image delivery | [Image delivery](./IMAGE_DELIVERY.md) | Cloudinary delivery, monitor usage after rollout |
 | Analytics tracking + 30-day cleanup cron | `src/app/api/track/route.ts`, `src/app/api/cron/cleanup-analytics/route.ts` | Live |
 | SEO structured data (LocalBusiness, FAQ, Product) | `src/lib/seo/structuredData.ts`, `src/shared/constants/seo.ts` | Live |
 | PayOS payment + webhook | `src/app/api/orders/payos-create/route.ts`, `src/app/api/webhooks/payos/route.ts` | Fenced (dormant) |

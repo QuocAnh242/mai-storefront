@@ -19,6 +19,7 @@
     "test:e2e": "playwright test",
     "ui:snap": "node scripts/ui-snap.mjs",
     "ui:baseline": "node scripts/ui-snap.mjs --baseline / /products /contact",
+    "image:bench": "node scripts/benchmark-images.mjs",
     "harness": "npm run check:arch && npm run check:design && npm run check:docs && npm run check:dead && npm run lint && vitest run && next typegen && tsc --noEmit && npm run check:graph && next build",
     "harness:quick": "npm run check:arch && npm run check:design && npm run check:docs && vitest run && next typegen && tsc --noEmit",
     "db:diff": "supabase db diff",

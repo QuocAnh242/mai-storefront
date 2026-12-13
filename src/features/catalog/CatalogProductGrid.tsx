@@ -5,6 +5,8 @@ import { Product } from '@/shared/types';
 import { ProductCard } from '@/features/products/ProductCard';
 import { ShoppingBag } from 'lucide-react';
 
+const CATALOG_IMAGE_SIZES = '(min-width: 1280px) 214px, (min-width: 1024px) calc(18.75vw - 26px), (min-width: 640px) calc(33.33vw - 27px), calc(50vw - 23px)';
+
 interface CatalogProductGridProps {
   products: Product[];
   onResetFilters: () => void;
@@ -37,7 +39,7 @@ export function CatalogProductGrid({ products, onResetFilters }: CatalogProductG
   return (
     <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-x-3.5 gap-y-6 sm:gap-6">
       {products.map((product) => (
-        <ProductCard key={product.id} product={product} />
+        <ProductCard key={product.id} product={product} imageSizes={CATALOG_IMAGE_SIZES} />
       ))}
     </div>
   );

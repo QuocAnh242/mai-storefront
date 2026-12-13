@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { imageRemotePatterns } from './src/lib/imageDelivery';
 
 const nextConfig: NextConfig = {
   async redirects() {
@@ -125,12 +126,7 @@ const nextConfig: NextConfig = {
     ];
   },
   images: {
-    remotePatterns: [
-      {
-        protocol: 'https',
-        hostname: '**',
-      },
-    ],
+    remotePatterns: imageRemotePatterns,
   },
 };
 

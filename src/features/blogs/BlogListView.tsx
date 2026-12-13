@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
+import { ManagedImage } from '@/components/ManagedImage';
 import { Calendar, ArrowRight, Clock, Search, BookOpen } from 'lucide-react';
 import { BlogPost } from '@/shared/types';
 import { normalizeSearchQuery } from '@/lib/searchUtils';
@@ -115,7 +115,7 @@ export function BlogListView({ initialBlogs }: BlogListViewProps) {
             <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-2xs hover:shadow-lg hover:border-sky-300 transition-all duration-300 group">
               <Link href={`/news/${featuredPost.slug}`} className="grid grid-cols-1 lg:grid-cols-12">
                 <div className="lg:col-span-7 relative aspect-[16/10] sm:aspect-[16/9] lg:min-h-[320px] bg-slate-100 overflow-hidden">
-                  <Image
+                  <ManagedImage
                     src={featuredPost.thumbnail || '/hero.jpg'}
                     alt={featuredPost.title}
                     fill
@@ -185,7 +185,7 @@ export function BlogListView({ initialBlogs }: BlogListViewProps) {
                     className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-2xs hover:shadow-lg hover:border-sky-300 transition-all duration-300 flex flex-col group"
                   >
                     <div className="relative aspect-[16/10] bg-slate-100 overflow-hidden">
-                      <Image
+                      <ManagedImage
                         src={post.thumbnail || '/hero.jpg'}
                         alt={post.title}
                         fill

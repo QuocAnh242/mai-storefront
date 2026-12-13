@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
+import { ManagedImage } from '@/components/ManagedImage';
 import { Calendar, User, ArrowLeft, Phone, Share2, Tag, BookOpen, Clock, Check } from 'lucide-react';
 import { INITIAL_STORE_SETTINGS } from '@/shared/constants/initialData';
 import { BlogPost } from '@/shared/types';
@@ -112,7 +112,7 @@ export function BlogDetailView({ initialPost, initialOtherPosts = [] }: BlogDeta
 
         {post.thumbnail && (
           <div className="relative rounded-xl overflow-hidden border border-slate-200 bg-slate-50 aspect-[16/9] max-h-[460px]">
-            <Image
+            <ManagedImage
               src={post.thumbnail}
               alt={post.title}
               fill
@@ -183,7 +183,7 @@ export function BlogDetailView({ initialPost, initialOtherPosts = [] }: BlogDeta
                 className="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-2xs hover:shadow-md hover:border-sky-300 transition-all group flex flex-col"
               >
                 <div className="relative aspect-[16/10] bg-slate-100 overflow-hidden">
-                  <Image
+                  <ManagedImage
                     src={p.thumbnail || '/hero.jpg'}
                     alt={p.title}
                     fill

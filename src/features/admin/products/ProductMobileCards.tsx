@@ -2,7 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
+import { ManagedImage } from '@/components/ManagedImage';
 import { Product } from '@/shared/types';
 import { getProductUrl } from '@/lib/productUrl';
 import { formatVND, getSafeImageUrl, isContactProduct } from '@/lib/format';
@@ -33,7 +33,7 @@ export function ProductMobileCards({
             className="p-3.5 bg-slate-50 rounded-xl border border-slate-200 space-y-3"
           >
             <div className="flex items-start gap-3">
-              <Image
+              <ManagedImage
                 src={getSafeImageUrl(product.images?.[0])}
                 alt={product.title}
                 width={48}

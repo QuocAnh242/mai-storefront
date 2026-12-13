@@ -27,6 +27,7 @@ Why the codebase looks the way it does. Read the relevant ADR before "fixing" so
 | 014 | Graphify as the context index | Accepted |
 | 015 | Docs hub: architecture, decisions, progress | Accepted |
 | 016 | Run fast checks in CI and before deployment | Accepted |
+| 017 | Serve product card images directly from Cloudinary | Accepted |
 
 ---
 
@@ -173,3 +174,12 @@ Why the codebase looks the way it does. Read the relevant ADR before "fixing" so
 - **Consequences:** A failed quick check stops the Vercel build. A successful deployment follows the project's normal Vercel settings. The GitHub workflow uses no project secrets. The full local harness also checks Graphify import cycles when its CLI is installed.
 - **Enforced by:** [CI workflow](../.github/workflows/ci.yml) and [Vercel build command](../vercel.json).
 - **Refs:** [ADR-013](#adr-013-mechanical-harness-over-review-only-rules), [ADR-014](#adr-014-graphify-as-the-context-index).
+
+## ADR-017: Serve Product Card Images Directly from Cloudinary
+
+- **Status:** Accepted · **Date:** 2026-12-13
+- **Context:** Most product images are already hosted on Cloudinary. Resizing card images through Vercel used its transformation allowance.
+- **Decision:** Serve versioned Cloudinary product uploads directly at six widths for product cards. Use the Next.js optimizer for local and allowlisted sources elsewhere. Render other external sources directly so existing article thumbnails still load.
+- **Consequences:** Cloudinary generates and meters the card variants. Track both providers and mobile image weight before moving gallery images.
+- **Enforced by:** `src/lib/imageDelivery.ts`, `src/components/ManagedImage.tsx`, and `tests/unit/imageDelivery.test.ts`.
+- **Refs:** [Image delivery](./IMAGE_DELIVERY.md).

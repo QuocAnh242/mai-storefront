@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useRef, useEffect } from 'react';
-import Image from 'next/image';
+import { ManagedImage } from '@/components/ManagedImage';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { Badge } from '@/components/ui';
 
@@ -65,7 +65,7 @@ export function ProductGallery({
         onTouchMove={onTouchMove}
         onTouchEnd={onTouchEnd}
       >
-        <Image
+        <ManagedImage
           src={images[selectedImgIdx]}
           alt={productTitle}
           fill
@@ -145,7 +145,7 @@ export function ProductGallery({
                 }`}
                 title={`Xem hình ${idx + 1}`}
               >
-                <Image
+                <ManagedImage
                   src={img}
                   alt={`${productTitle} - ảnh ${idx + 1}`}
                   fill

@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
+import { ManagedImage } from '@/components/ManagedImage';
 import { Newspaper, Plus, Trash2, Edit, Tag, Layers, ExternalLink } from 'lucide-react';
 import { BlogPost } from '@/shared/types';
 import { getSafeImageUrl } from '@/lib/format';
@@ -47,7 +47,7 @@ export function BlogsManager() {
             return (
               <Card key={post.id} variant="lift" className="p-5 flex flex-col justify-between">
                 <div className="flex gap-4">
-                  <Image
+                  <ManagedImage
                     src={getSafeImageUrl(post.thumbnail)}
                     alt={post.title}
                     width={96}

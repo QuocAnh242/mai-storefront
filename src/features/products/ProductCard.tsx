@@ -1,6 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
+import { ManagedImage } from '@/components/ManagedImage';
+import { getCloudinaryCardSources } from '@/lib/imageDelivery';
 import { Product } from '@/shared/types';
 import { getProductUrl } from '@/lib/productUrl';
 import {
@@ -13,9 +14,12 @@ import { Badge } from '@/components/ui';
 
 interface ProductCardProps {
   product: Product;
+  imageSizes?: string;
 }
 
-export function ProductCard({ product }: ProductCardProps) {
+const GRID_IMAGE_SIZES = '(min-width: 1280px) 294px, (min-width: 1024px) calc(25vw - 26px), (min-width: 640px) calc(33.33vw - 27px), calc(50vw - 23px)';
+
+export function ProductCard({ product, imageSizes = GRID_IMAGE_SIZES }: ProductCardProps) {
   const isContact = isContactProduct(product);
   const discountPercent = getDiscountPercent(
     product.price,
@@ -24,17 +28,27 @@ export function ProductCard({ product }: ProductCardProps) {
   );
   const detailUrl = getProductUrl(product);
   const imageSrc = getSafeImageUrl(product.images?.[0]);
+  const cloudinary = getCloudinaryCardSources(imageSrc);
+  const image = (
+    <ManagedImage
+      src={cloudinary?.src ?? imageSrc}
+      alt={product.title}
+      fill
+      sizes={imageSizes}
+      unoptimized={Boolean(cloudinary)}
+      className="object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
+    />
+  );
 
   return (
     <Link href={detailUrl} className="group flex flex-col cursor-pointer select-none">
       <div className="relative aspect-square bg-slate-50 rounded-xl overflow-hidden border border-slate-200/80 shadow-2xs group-hover:shadow-md group-hover:border-slate-300 transition-all duration-200">
-        <Image
-          src={imageSrc}
-          alt={product.title}
-          fill
-          sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-          className="object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
-        />
+        {cloudinary ? (
+          <picture>
+            <source srcSet={cloudinary.srcSet} sizes={imageSizes} />
+            {image}
+          </picture>
+        ) : image}
 
         {discountPercent > 0 && (
           <Badge variant="rose" size="sm" className="absolute top-2 left-2 shadow-xs">

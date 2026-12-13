@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useRef, useEffect, useCallback } from 'react';
-import Image from 'next/image';
+import { ManagedImage } from '@/components/ManagedImage';
 import { ChevronLeft, ChevronRight, ZoomIn, ZoomOut, RotateCcw, X } from 'lucide-react';
 
 interface ProductImageLightboxProps {
@@ -223,7 +223,7 @@ export function ProductImageLightbox({
                 }}
                 className={`relative w-12 h-12 sm:w-14 sm:h-14 rounded-lg overflow-hidden border-2 shrink-0 cursor-pointer transition-all ${selectedImgIdx === idx ? 'border-sky-400 ring-2 ring-sky-400/50 scale-105' : 'border-white/20 opacity-60 hover:opacity-100'}`}
               >
-                <Image src={img} alt="" fill sizes="56px" className="object-cover" />
+                <ManagedImage src={img} alt="" fill sizes="56px" className="object-cover" />
               </button>
             ))}
           </div>
