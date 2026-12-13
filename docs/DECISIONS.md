@@ -26,6 +26,7 @@ Why the codebase looks the way it does. Read the relevant ADR before "fixing" so
 | 013 | Mechanical harness over review-only rules | Accepted |
 | 014 | Graphify as the context index | Accepted |
 | 015 | Docs hub: architecture, decisions, progress | Accepted |
+| 016 | Run fast checks in CI and before deployment | Accepted |
 
 ---
 
@@ -163,3 +164,12 @@ Why the codebase looks the way it does. Read the relevant ADR before "fixing" so
 - **Consequences:** Renaming or deleting a file referenced in docs fails the harness until docs are updated in the same change.
 - **Enforced by:** `check:docs`, `check:arch`.
 - **Refs:** `scripts/check-docs.mjs`, `scripts/check-architecture.mjs`.
+
+## ADR-016: Run Fast Checks in CI and Before Deployment
+
+- **Status:** Accepted · **Date:** 2026-12-13
+- **Context:** Code changes need quick feedback on pull requests and a deployment check that also works on direct pushes.
+- **Decision:** GitHub Actions uses Node.js 22 to run `npm ci`, `npm run harness:quick`, ESLint and Knip on PRs targeting `main`, pushes to `main` and manual runs. Vercel runs `npm run harness:quick` before the production build.
+- **Consequences:** A failed quick check stops the Vercel build. A successful deployment follows the project's normal Vercel settings. The GitHub workflow uses no project secrets. The full local harness also checks Graphify import cycles when its CLI is installed.
+- **Enforced by:** [CI workflow](../.github/workflows/ci.yml) and [Vercel build command](../vercel.json).
+- **Refs:** [ADR-013](#adr-013-mechanical-harness-over-review-only-rules), [ADR-014](#adr-014-graphify-as-the-context-index).

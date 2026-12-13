@@ -9,6 +9,7 @@
     "src/components/ui/index.ts",
     "tests/mocks/server-only.ts"
   ],
+  "ignoreBinaries": ["graphify"],
   "rules": {
     "exports": "warn",
     "types": "off"

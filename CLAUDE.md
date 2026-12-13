@@ -6,23 +6,34 @@ Read and obey **[AGENTS.md](./AGENTS.md)** as the primary operational contract.
 
 ## Canonical Context & Workflows
 
+- **Start Here (Vietnamese onboarding)**: [docs/START_HERE.md](./docs/START_HERE.md)
+- **Architecture & Import Boundaries**: [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md)
+- **Decision Log (ADRs)**: [docs/DECISIONS.md](./docs/DECISIONS.md)
+- **Progress & Known Debt**: [docs/PROGRESS.md](./docs/PROGRESS.md)
 - **Product & UX Context**: [docs/context/PRODUCT.md](./docs/context/PRODUCT.md)
 - **Design System & Recipes**: [docs/design/DESIGN.md](./docs/design/DESIGN.md)
 - **Golden Code References**: [docs/design/GOLDEN_REFERENCES.md](./docs/design/GOLDEN_REFERENCES.md)
 - **UI Self-Review Checklist**: [docs/design/UI_REVIEW_CHECKLIST.md](./docs/design/UI_REVIEW_CHECKLIST.md)
 - **7-Step UI Workflow**: [.agents/workflows/ui-feature.md](./.agents/workflows/ui-feature.md)
-- **Graphify Guide**: [docs/graphify.md](./docs/graphify.md)
+- **Graphify Guide**: [docs/GRAPHIFY.md](./docs/GRAPHIFY.md)
 
 ---
 
 ## Quick Commands
 
 ```bash
-# Fast iteration check (architecture + design ratchet + vitest + tsc)
+# Load context cheaply before reading files (0 LLM tokens)
+graphify section "Architecture: Placement Table"
+graphify explain "<Symbol>" && graphify affected "<Symbol>"
+
+# Fast iteration check (architecture + design ratchet + docs drift + vitest + tsc)
 npm run harness:quick
 
-# Full CI-equivalent gate (adds knip, eslint, next build)
+# Full CI-equivalent gate (adds knip, eslint, graphify cycles, next build)
 npm run harness
+
+# Refresh the knowledge graph after code edits
+npm run graph:update
 
 # Design ratchet lint only
 npm run check:design

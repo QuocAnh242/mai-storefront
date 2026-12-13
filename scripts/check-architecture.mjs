@@ -11,6 +11,33 @@ const FENCED_UNPUBLIC_PREFIXES = [
   'src/shared/context/CartContext.tsx',
 ];
 
+// Import boundaries — keep in sync with docs/ARCHITECTURE.md ("Architecture: Dependency Direction").
+// Sibling-feature imports that are allowed: `from` feature -> list of features it may import.
+const ALLOWED_FEATURE_IMPORTS = {
+  catalog: ['products'],
+  storefront: ['products'],
+  styleguide: ['products'],
+  admin: ['blogs'],
+};
+
+// Exact component -> feature imports that are tolerated (tracked as debt in docs/PROGRESS.md).
+const ALLOWED_COMPONENT_TO_FEATURE = new Set([
+  'src/components/navigation/Header.tsx -> src/features/admin/AdminLoginModal',
+]);
+
+// Modules that must never be bundled into a 'use client' file.
+const SERVER_ONLY_MODULES = [
+  'src/lib/queries',
+  'src/lib/adminAuth',
+  'src/lib/api',
+  'src/lib/rateLimit',
+  'src/lib/emailService',
+  'src/lib/aiModeration',
+  'src/lib/payosSignature',
+  'src/lib/jwtVerify',
+  'src/lib/imageValidation',
+];
+
 function walkFiles(dir, files = []) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
     const full = path.join(dir, entry.name);
@@ -43,6 +70,85 @@ function buildAppRouteSet(allFiles) {
     routes.add('/' + segments.join('/'));
   }
   return routes;
+}
+
+function stripExt(p) {
+  return p.replace(/\.(tsx?|mjs|js)$/, '').replace(/\/index$/, '');
+}
+
+function matchesModule(target, mod) {
+  return target === mod || target.startsWith(mod + '/');
+}
+
+function resolveImport(fromRel, spec) {
+  if (spec.startsWith('@/')) return stripExt('src/' + spec.slice(2));
+  if (spec.startsWith('.')) {
+    return stripExt(path.posix.normalize(path.posix.join(path.posix.dirname(fromRel), spec)));
+  }
+  return null; // package import
+}
+
+function collectImports(content) {
+  const specs = [];
+  const re = /(?:import|export)\s[^'"]*?from\s*['"]([^'"]+)['"]|import\s*\(\s*['"]([^'"]+)['"]\s*\)|import\s+['"]([^'"]+)['"]/g;
+  let m;
+  while ((m = re.exec(content)) !== null) {
+    specs.push(m[1] || m[2] || m[3]);
+  }
+  return specs;
+}
+
+function isClientFile(content) {
+  const firstStatement = content.replace(/^\s*(?:\/\/[^\n]*\n|\/\*[\s\S]*?\*\/\s*)*/, '').trimStart();
+  return /^['"]use client['"]/.test(firstStatement);
+}
+
+function featureOf(rel) {
+  const m = rel.match(/^src\/features\/([^/]+)/);
+  return m ? m[1] : null;
+}
+
+function checkImportBoundaries(rel, content, errors) {
+  const sourceFeature = featureOf(rel);
+  const sourceIsFenced = isFencedUnpublic(rel);
+  const client = isClientFile(content);
+
+  for (const spec of collectImports(content)) {
+    const target = resolveImport(rel, spec);
+    if (!target) continue;
+    const targetFeature = featureOf(target);
+    const where = `${rel} imports '${spec}'`;
+
+    // Fenced checkout modules must stay unreachable (ADR-001).
+    if (!sourceIsFenced && (isFencedUnpublic(target + '/') || isFencedUnpublic(target + '.tsx'))) {
+      errors.push(`[Fenced Import] ${where}. Checkout/cart modules are fenced (docs/DECISIONS.md ADR-001).`);
+    }
+
+    // lib/ and shared/ are leaf layers.
+    if ((rel.startsWith('src/lib/') || rel.startsWith('src/shared/')) &&
+        (target.startsWith('src/features/') || target.startsWith('src/components/'))) {
+      errors.push(`[Layer Violation] ${where}. lib/ and shared/ must not depend on features/ or components/.`);
+    }
+
+    // components/ must not reach into features/.
+    if (rel.startsWith('src/components/') && targetFeature &&
+        !ALLOWED_COMPONENT_TO_FEATURE.has(`${rel} -> ${target}`)) {
+      errors.push(`[Layer Violation] ${where}. components/ must not import features/ (see docs/ARCHITECTURE.md).`);
+    }
+
+    // Sibling feature imports need an explicit allow-list entry.
+    if (sourceFeature && targetFeature && sourceFeature !== targetFeature && !sourceIsFenced &&
+        !(ALLOWED_FEATURE_IMPORTS[sourceFeature] || []).includes(targetFeature)) {
+      errors.push(
+        `[Cross-Feature Import] ${where}. Move shared code to src/components/ or allow-list '${sourceFeature} -> ${targetFeature}' in check-architecture.mjs and docs/ARCHITECTURE.md.`,
+      );
+    }
+
+    // Client bundles must not pull server-only modules.
+    if (client && SERVER_ONLY_MODULES.some((mod) => matchesModule(target, mod))) {
+      errors.push(`[Server-Only Import] ${where} from a 'use client' file. Pass data via props or call an API route.`);
+    }
+  }
 }
 
 const files = walkFiles(SRC_DIR);
@@ -91,7 +197,10 @@ for (const full of files) {
     }
   });
 
-  // 4. Static internal href validation
+  // 4. Import boundaries (docs/ARCHITECTURE.md)
+  checkImportBoundaries(rel, content, errors);
+
+  // 5. Static internal href validation
   const hrefRegex = /\bhref=["'](\/[^"'`#?{}\s]*)["']/g;
   let match;
   while ((match = hrefRegex.exec(content)) !== null) {

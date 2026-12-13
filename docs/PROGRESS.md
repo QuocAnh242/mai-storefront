@@ -49,6 +49,8 @@ Single status page for routes, features, and known debt. Keep it short: one row 
 | SEO structured data (LocalBusiness, FAQ, Product) | `src/lib/seo/structuredData.ts`, `src/shared/constants/seo.ts` | Live |
 | PayOS payment + webhook | `src/app/api/orders/payos-create/route.ts`, `src/app/api/webhooks/payos/route.ts` | Fenced (dormant) |
 | Harness gates | `scripts/check-*.mjs`, `package.json` | Live |
+| GitHub Actions harness | [CI workflow](../.github/workflows/ci.yml) | Quick harness, ESLint and Knip on PRs and pushes to `main` |
+| Vercel build checks | [Vercel config](../vercel.json) | Quick harness required before the build |
 | Graphify knowledge graph | `graphify-out/` (local), `scripts/graph.mjs` | Live |
 
 ---

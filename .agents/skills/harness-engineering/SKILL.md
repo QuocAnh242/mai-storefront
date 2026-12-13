@@ -17,6 +17,7 @@ For any UI change, run the full 7-step playbook in **`.agents/workflows/ui-featu
 ```
 
 ### Stage 1: Spec & Context
+- **All tasks**: Load context Graphify-first (see `AGENTS.md` section 5): `graphify section "<heading>"` for doc rules, `graphify explain` / `graphify affected` for the symbols you will touch. Check `docs/DECISIONS.md` for an ADR covering the area and `docs/ARCHITECTURE.md` for placement.
 - **UI tasks**: Load `docs/context/PRODUCT.md`, `docs/design/DESIGN.md`, `docs/design/GOLDEN_REFERENCES.md`, and `docs/design/references/*.png`. Write a short UX Brief covering goal, persona, CTA, 5 UI states (`default`, `loading`, `empty`, `error`, `mobile 375px`), and `@/components/ui/*` primitives.
 - **API / Backend tasks**: Specify Zod schema (`src/lib/validation/schemas.ts`), `enforceRateLimit()`, `withAdminRoute()`, and `import 'server-only'` query boundaries (`src/lib/queries/*`).
 
@@ -31,13 +32,16 @@ For any UI change, run the full 7-step playbook in **`.agents/workflows/ui-featu
 
 ### Stage 4: Automated Gates
 ```bash
-npm run harness:quick   # check:arch + check:design + vitest + tsc
-npm run harness         # adds knip (dead code) + eslint + next build
+npm run harness:quick   # check:arch + check:design + check:docs + vitest + tsc
+npm run harness         # adds knip (dead code) + eslint + check:graph (graphify cycles) + next build
 ```
 
 ### Stage 5: Visual Self-Review & Graph Sync
 ```bash
 npm run ui:snap -- / /products   # capture 375x812 & 1280x800 into .ui-snaps/
-graphify update .                # refresh local AST knowledge graph
+npm run graph:update             # refresh local AST knowledge graph
 ```
 Inspect the generated PNGs against `docs/design/references/*.png` and `docs/design/UI_REVIEW_CHECKLIST.md` before reporting completion.
+
+### Stage 6: Docs Sync
+- Update `docs/PROGRESS.md` for route/feature changes and append an ADR to `docs/DECISIONS.md` for new patterns or trade-offs (`AGENTS.md` section 6). `npm run check:docs` must pass.
