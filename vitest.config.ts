@@ -9,8 +9,17 @@ export default defineConfig({
     },
   },
   test: {
-    // Vercel runs the test gate with NODE_ENV=production. React tests need act().
-    env: { NODE_ENV: 'test' },
+    // Keep React's test APIs and local fallbacks active during Vercel builds.
+    env: {
+      NODE_ENV: 'test',
+      NEXT_PUBLIC_SUPABASE_URL: '',
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: '',
+      SUPABASE_SERVICE_ROLE_KEY: '',
+      UPSTASH_REDIS_REST_URL: '',
+      UPSTASH_REDIS_REST_TOKEN: '',
+      GEMINI_API_KEY: '',
+      GOOGLE_AI_API_KEY: '',
+    },
     globals: true,
     environment: 'node',
     include: ['tests/**/*.{test,spec}.{ts,tsx}'],
