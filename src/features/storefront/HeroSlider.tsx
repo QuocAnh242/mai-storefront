@@ -14,6 +14,7 @@ export function HeroSlider() {
           alt="Hạt nhũ kim tuyến lấp lánh Mai Kim Tuyến"
           fill
           priority
+          unoptimized
           sizes="(max-width: 1280px) 100vw, 1280px"
           className="object-cover object-center"
         />

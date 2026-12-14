@@ -52,6 +52,7 @@ export function FloatingActionDock() {
                 alt="Mai Kim Tuyến"
                 width={32}
                 height={32}
+                unoptimized
                 className="w-8 h-8 rounded-full object-cover border border-sky-400 shrink-0"
               />
               <div>
@@ -155,6 +156,7 @@ export function FloatingActionDock() {
             alt="Mai Kim Tuyến Chat"
             width={52}
             height={52}
+            unoptimized
             className="w-full h-full object-cover rounded-full"
           />
         )}

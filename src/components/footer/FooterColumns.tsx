@@ -24,6 +24,7 @@ export function FooterColumns() {
               alt="Mai Kim Tuyến"
               width={44}
               height={44}
+              unoptimized
               className="w-11 h-11 rounded-full object-cover border-2 border-sky-700/60 shadow-sm shrink-0"
             />
             <div>

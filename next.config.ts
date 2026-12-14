@@ -1,5 +1,5 @@
 import type { NextConfig } from "next";
-import { imageRemotePatterns } from './src/lib/imageDelivery';
+import { DEVICE_SIZE_BREAKPOINTS, IMAGE_SIZE_BREAKPOINTS } from './src/lib/imageDelivery';
 
 const nextConfig: NextConfig = {
   async redirects() {
@@ -126,7 +126,10 @@ const nextConfig: NextConfig = {
     ];
   },
   images: {
-    remotePatterns: imageRemotePatterns,
+    loader: 'custom',
+    loaderFile: './src/lib/cloudinaryLoader.ts',
+    imageSizes: IMAGE_SIZE_BREAKPOINTS,
+    deviceSizes: DEVICE_SIZE_BREAKPOINTS,
   },
 };
 

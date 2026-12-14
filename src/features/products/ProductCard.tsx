@@ -1,7 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
 import { ManagedImage } from '@/components/ManagedImage';
-import { getCloudinaryCardSources } from '@/lib/imageDelivery';
 import { Product } from '@/shared/types';
 import { getProductUrl } from '@/lib/productUrl';
 import {
@@ -28,27 +27,17 @@ export function ProductCard({ product, imageSizes = GRID_IMAGE_SIZES }: ProductC
   );
   const detailUrl = getProductUrl(product);
   const imageSrc = getSafeImageUrl(product.images?.[0]);
-  const cloudinary = getCloudinaryCardSources(imageSrc);
-  const image = (
-    <ManagedImage
-      src={cloudinary?.src ?? imageSrc}
-      alt={product.title}
-      fill
-      sizes={imageSizes}
-      unoptimized={Boolean(cloudinary)}
-      className="object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
-    />
-  );
 
   return (
     <Link href={detailUrl} className="group flex flex-col cursor-pointer select-none">
       <div className="relative aspect-square bg-slate-50 rounded-xl overflow-hidden border border-slate-200/80 shadow-2xs group-hover:shadow-md group-hover:border-slate-300 transition-all duration-200">
-        {cloudinary ? (
-          <picture>
-            <source srcSet={cloudinary.srcSet} sizes={imageSizes} />
-            {image}
-          </picture>
-        ) : image}
+        <ManagedImage
+          src={imageSrc}
+          alt={product.title}
+          fill
+          sizes={imageSizes}
+          className="object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
+        />
 
         {discountPercent > 0 && (
           <Badge variant="rose" size="sm" className="absolute top-2 left-2 shadow-xs">

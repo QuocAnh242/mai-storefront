@@ -77,6 +77,7 @@ Single status page for routes, features, and known debt. Keep it short: one row 
 
 | Date | Item | Commit |
 | :--- | :--- | :--- |
+| 2026-12-14 | Global custom Cloudinary image loader (`ADR-018`), zero Vercel `/_next/image` usage | this change |
 | 2026-12-13 | Docs hub (`START_HERE`, `ARCHITECTURE`, `DECISIONS`, `PROGRESS`), `check:docs`, import-boundary checks, Graphify scripts | this change |
 | 2026-12-02 | Graphify, design system docs, `/styleguide`, visual QA gates | `4a870cf` |
 | 2026-11-28 | Server-first refactor, nuqs search, harness scripts | `769e3f4` |

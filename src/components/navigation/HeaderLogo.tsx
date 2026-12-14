@@ -18,6 +18,7 @@ export function HeaderLogo({ isMobile = false }: HeaderLogoProps) {
           width={44}
           height={44}
           priority
+          unoptimized
           className="h-11 w-11 rounded-full object-cover border-2 border-sky-100 shadow-xs shrink-0"
         />
         <div className="text-left">
@@ -40,6 +41,7 @@ export function HeaderLogo({ isMobile = false }: HeaderLogoProps) {
         width={48}
         height={48}
         priority
+        unoptimized
         className="h-12 w-12 rounded-full object-cover border-2 border-sky-100 shadow-xs shrink-0"
       />
       <div>

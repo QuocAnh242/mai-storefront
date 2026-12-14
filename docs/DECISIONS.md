@@ -27,6 +27,9 @@ Why the codebase looks the way it does. Read the relevant ADR before "fixing" so
 | 014 | Graphify as the context index | Accepted |
 | 015 | Docs hub: architecture, decisions, progress | Accepted |
 | 016 | Run fast checks in CI and before deployment | Accepted |
+| 017 | Serve product card images directly from Cloudinary | Superseded by ADR-018 |
+| 018 | Global custom Cloudinary image loader | Accepted |
+| 016 | Run fast checks in CI and before deployment | Accepted |
 | 017 | Serve product card images directly from Cloudinary | Accepted |
 
 ---
@@ -177,9 +180,18 @@ Why the codebase looks the way it does. Read the relevant ADR before "fixing" so
 
 ## ADR-017: Serve Product Card Images Directly from Cloudinary
 
-- **Status:** Accepted · **Date:** 2026-12-13
+- **Status:** Superseded by ADR-018 · **Date:** 2026-12-13
 - **Context:** Most product images are already hosted on Cloudinary. Resizing card images through Vercel used its transformation allowance.
 - **Decision:** Serve versioned Cloudinary product uploads directly at six widths for product cards. Use the Next.js optimizer for local and allowlisted sources elsewhere. Render other external sources directly so existing article thumbnails still load.
 - **Consequences:** Cloudinary generates and meters the card variants. Track both providers and mobile image weight before moving gallery images.
 - **Enforced by:** `src/lib/imageDelivery.ts`, `src/components/ManagedImage.tsx`, and `tests/unit/imageDelivery.test.ts`.
 - **Refs:** [Image delivery](./IMAGE_DELIVERY.md).
+
+## ADR-018: Global Custom Cloudinary Image Loader
+
+- **Status:** Accepted · **Date:** 2026-12-14
+- **Context:** ADR-017 bypassed Vercel Image Optimization only for `ProductCard`, leaving product galleries, lightbox, search dropdown, blog pages, admin tables, and static assets routing through `/_next/image`. Vercel Hobby exceeded 5,000 monthly transformations (5.4K/5K).
+- **Decision:** Configure a global Next.js custom image loader (`loader: 'custom'`, `loaderFile: './src/lib/cloudinaryLoader.ts'`) in `next.config.ts` with a compact breakpoint set (`imageSizes: [128, 256, 384]`, `deviceSizes: [640, 960, 1200]`). Versioned uploads on the store's Cloudinary account receive a single-step delivery transformation (`f_auto,q_auto,c_limit,w_<width>`) preserving normal quality (`q_auto`, never upscaling). Already-transformed URLs, local static assets, and third-party URLs pass through unchanged (`unoptimized` in `ManagedImage` and static `<Image>` calls). Uploads keep normal quality without aggressive re-compression.
+- **Consequences:** Vercel Image Optimization transformations drop to 0 across storefront and admin (no 402 broken images), Server Components stay zero-hydration-overhead without third-party SDK bundles, and Cloudinary variant count stays bounded to 6 widths.
+- **Enforced by:** `next.config.ts`, `src/lib/cloudinaryLoader.ts`, `src/lib/imageDelivery.ts`, `src/components/ManagedImage.tsx`, and `tests/unit/imageDelivery.test.ts`.
+- **Refs:** [ADR-017](#adr-017-serve-product-card-images-directly-from-cloudinary), [Image delivery](./IMAGE_DELIVERY.md).

@@ -71,6 +71,7 @@ export function AdminLoginView() {
           alt="Mai Kim Tuyến Logo"
           width={64}
           height={64}
+          unoptimized
           className="w-16 h-16 rounded-full object-cover border-2 border-sky-100 mx-auto shadow-xs"
         />
         <h1 className="text-2xl font-black text-slate-900 uppercase">

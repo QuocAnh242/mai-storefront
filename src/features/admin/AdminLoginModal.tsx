@@ -90,6 +90,7 @@ export function AdminLoginModal({ open = true, onClose }: AdminLoginModalProps) 
             alt="Mai Kim Tuyến Logo"
             width={56}
             height={56}
+            unoptimized
             className="w-14 h-14 rounded-full object-cover border-2 border-sky-100 mx-auto shadow-xs"
           />
           <p className="text-xs text-slate-500">Hệ thống quản lý cửa hàng Mai Kim Tuyến</p>
